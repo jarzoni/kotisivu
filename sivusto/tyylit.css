@@ -263,8 +263,8 @@ ul, ol { margin: 0; padding: 0; }
 .contact__list a:hover { text-decoration: underline; }
 .contact__label--sub { margin-top: 10px; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
 .contact__hint { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.email-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
-.email-row a { min-width: 0; }
+.copy-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.copy-row a { min-width: 0; }
 .copy-btn {
   display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0;
   background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px;
