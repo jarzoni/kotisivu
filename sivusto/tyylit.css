@@ -1,0 +1,325 @@
+/* ===========================================================
+   Portfolio – tyylit
+   Värit ja fontit muutetaan :root-kohdasta.
+   =========================================================== */
+
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --text: #16191f;
+  --muted: #5a616e;
+  --line: #e3e3de;
+  --accent: #1f5f8b;
+  --accent-strong: #174a6d;
+  --accent-soft: #e6eff6;
+  --ok: #1f8a5b;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06);
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wrap: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014;
+    --surface: #161920;
+    --text: #e9ebef;
+    --muted: #9ba2ae;
+    --line: #262a33;
+    --accent: #6eaad6;
+    --accent-strong: #8dbde0;
+    --accent-soft: #18242f;
+    --ok: #4cc38a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+}
+
+/* ---------- Perusasetukset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent-strong); }
+ul, ol { margin: 0; padding: 0; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.muted { color: var(--muted); }
+.print-only { display: none; }
+
+.skip {
+  position: absolute; left: -9999px; top: 8px;
+  background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100;
+}
+.skip:focus { left: 8px; }
+
+/* ---------- Painikkeet ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px;
+  font: 600 15px/1 var(--font);
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+.btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.btn:active { transform: translateY(1px); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn--ghost:hover { background: var(--surface); color: var(--text); border-color: var(--muted); }
+.btn--small { padding: 9px 14px; font-size: 14px; }
+
+@media (prefers-color-scheme: dark) {
+  .btn:not(.btn--ghost) { color: #0e1014; }
+  .btn:not(.btn--ghost):hover { color: #0e1014; }
+}
+
+/* ---------- Yläpalkki ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.topbar.is-scrolled { border-bottom-color: var(--line); }
+.topbar__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+.brand:hover { color: var(--text); }
+.brand__mark {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 9px; background: var(--accent); color: #fff; font-size: 14px; letter-spacing: .02em;
+}
+@media (prefers-color-scheme: dark) { .brand__mark { color: #0e1014; } }
+
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav a:hover, .nav a.is-active { color: var(--text); }
+
+.menu-btn { display: none; }
+
+/* ---------- Esittely ---------- */
+.hero { padding: 72px 0 88px; }
+.hero__inner { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; margin-bottom: 22px;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+
+.hero h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 700; letter-spacing: -0.025em; }
+.hero__role { font-size: clamp(20px, 2.4vw, 26px); color: var(--accent); font-weight: 600; margin: 8px 0 20px; }
+.hero__lead { font-size: 19px; color: var(--muted); max-width: 34em; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+.hero__card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow);
+}
+.avatar {
+  display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 20px;
+  border-radius: 50%; font: 700 26px/1 var(--font-display); color: var(--accent);
+  background: var(--accent-soft); border: 1px solid var(--line);
+}
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.facts { margin: 0; display: grid; gap: 14px; }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.facts dd { margin: 0; font-weight: 500; }
+
+/* ---------- Osiot ---------- */
+.section { padding: 88px 0; }
+.section--alt { background: var(--surface); border-block: 1px solid var(--line); }
+.section__head { margin-bottom: 40px; }
+.section__head h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; }
+.section__head--row { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.section__intro { color: var(--muted); max-width: 40em; margin: 12px 0 0; }
+.eyebrow { font: 600 13px/1 var(--font); color: var(--accent); letter-spacing: .12em; margin-bottom: 10px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+.two-col .section__head { margin-bottom: 0; }
+.prose { font-size: 18px; }
+.prose p { color: var(--text); }
+
+.highlights { list-style: none; display: grid; gap: 12px; margin-top: 28px; }
+.highlights li {
+  padding: 14px 18px; background: var(--surface); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 10px; font-size: 16px; color: var(--muted);
+}
+.highlights strong { color: var(--text); }
+
+/* ---------- Osaaminen ---------- */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.skill-group { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.skill-group h3 { font-size: 17px; margin-bottom: 14px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 6px 12px; font-size: 14px; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+
+/* ---------- Projektit ---------- */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+.project {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.project:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+@media (prefers-reduced-motion: reduce) { .project, .project:hover { transition: none; transform: none; } }
+
+.project__thumb { aspect-ratio: 16 / 7; display: grid; place-items: center; position: relative; }
+.project__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.project__thumb span { font: 700 44px/1 var(--font-display); color: rgba(255, 255, 255, .9); letter-spacing: -0.02em; }
+.project__thumb--1 { background: linear-gradient(135deg, #1f5f8b, #3d8fb8); }
+.project__thumb--2 { background: linear-gradient(135deg, #2b3a55, #51688f); }
+.project__thumb--3 { background: linear-gradient(135deg, #1f6f5c, #3fa58a); }
+.project__thumb--4 { background: linear-gradient(135deg, #6b4a2b, #b07d4a); }
+
+.project__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.project__body h3 { font-size: 20px; margin-bottom: 8px; }
+.project__body > p { color: var(--muted); font-size: 16px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 18px; }
+.tags li { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: var(--accent); background: var(--accent-soft); }
+.project__links { margin: auto 0 0; display: flex; gap: 18px; }
+.project__links a { font-weight: 600; font-size: 15px; text-decoration: none; }
+.project__links a::after { content: " →"; }
+.project__links a:hover { text-decoration: underline; }
+
+/* ---------- CV ---------- */
+.cv { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; }
+.cv__title {
+  font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+  font-weight: 700; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.cv__main .cv__title:not(:first-child) { margin-top: 44px; }
+
+.timeline { list-style: none; display: grid; gap: 28px; }
+.timeline > li { position: relative; padding-left: 26px; }
+.timeline > li::before {
+  content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--surface); border: 2px solid var(--accent);
+}
+.timeline > li::after {
+  content: ""; position: absolute; left: 5px; top: 22px; bottom: -24px; width: 1px; background: var(--line);
+}
+.timeline > li:last-child::after { display: none; }
+.timeline__date { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.timeline h4 { font-size: 18px; }
+.timeline__org { color: var(--muted); font-size: 15px; margin: 2px 0 8px; }
+.timeline ul { padding-left: 18px; color: var(--text); font-size: 16px; }
+.timeline ul li + li { margin-top: 4px; }
+
+.cv__side { display: grid; gap: 28px; align-content: start; }
+.cv__box .cv__title { margin-bottom: 14px; }
+.langs { list-style: none; display: grid; gap: 10px; }
+.langs li { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+.langs li span:last-child { color: var(--muted); }
+.plain { list-style: none; display: grid; gap: 8px; font-size: 16px; }
+
+/* ---------- Yhteystiedot ---------- */
+.contact__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact .section__head { margin-bottom: 0; }
+.contact__list { list-style: none; display: grid; gap: 12px; }
+.contact__list li {
+  display: flex; flex-direction: column; gap: 2px; padding: 16px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.contact__label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.contact__list li > span:not(.contact__label) { font-weight: 600; }
+.contact__list li > span.contact__note { font-weight: 400; color: var(--muted); }
+.contact__list a { font-weight: 600; text-decoration: none; word-break: break-word; }
+.contact__list a:hover { text-decoration: underline; }
+
+/* ---------- Alapalkki ---------- */
+.footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
+.footer__inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer p { margin: 0; }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--text); }
+
+/* ---------- Tabletti ---------- */
+@media (max-width: 900px) {
+  .hero__inner, .two-col, .cv, .contact__inner { grid-template-columns: 1fr; gap: 36px; }
+  .hero { padding: 48px 0 64px; }
+  .section { padding: 64px 0; }
+  .two-col .section__head, .contact .section__head { margin-bottom: 0; }
+}
+
+/* ---------- Puhelin ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .menu-btn {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 0 11px; background: transparent;
+    border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+  }
+  .menu-btn span { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav {
+    position: absolute; left: 0; right: 0; top: 68px;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 20px 20px; background: var(--bg); border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .nav .btn { margin-top: 16px; }
+
+  .skills { grid-template-columns: 1fr; }
+  .hero__lead, .prose { font-size: 17px; }
+}
+
+/* ===========================================================
+   Tuloste: "Lataa CV" tulostaa siistin ansioluettelon (A4)
+   =========================================================== */
+@media print {
+  @page { size: A4; margin: 16mm 16mm 14mm; }
+  :root {
+    --bg: #fff; --surface: #fff; --text: #111; --muted: #555; --line: #ddd;
+    --accent: #1f5f8b; --accent-soft: #eef3f7;
+  }
+  body { font-size: 10.5pt; line-height: 1.45; background: #fff; }
+  .topbar, .hero, #minusta, #osaaminen, #projektit, #yhteys, .footer, .skip, .js-print, .section__head { display: none !important; }
+  .section, .section--alt { padding: 0; border: 0; background: #fff; }
+  .wrap { width: 100%; }
+  .print-only { display: block; }
+  .print-head { margin-bottom: 18pt; padding-bottom: 10pt; border-bottom: 2px solid var(--accent); }
+  .print-head h1 { font-size: 22pt; margin-bottom: 4pt; }
+  .print-head p { margin: 0; color: var(--muted); font-size: 10pt; }
+  .cv { grid-template-columns: 1.8fr 1fr; gap: 24pt; }
+  .cv__main .cv__title:not(:first-child) { margin-top: 18pt; }
+  .timeline { gap: 12pt; }
+  .timeline h4 { font-size: 11.5pt; }
+  .timeline ul { font-size: 10pt; }
+  .timeline > li { break-inside: avoid; }
+  .langs li, .plain { font-size: 10pt; }
+  a { color: inherit; text-decoration: none; }
+}
