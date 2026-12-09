@@ -199,6 +199,8 @@ ul, ol { margin: 0; padding: 0; }
 .project__thumb--2 { background: linear-gradient(135deg, #2b3a55, #51688f); }
 .project__thumb--3 { background: linear-gradient(135deg, #1f6f5c, #3fa58a); }
 .project__thumb--4 { background: linear-gradient(135deg, #6b4a2b, #b07d4a); }
+.project__thumb--5 { background: linear-gradient(135deg, #4a2b6b, #7d4ab0); }
+.project__thumb--6 { background: linear-gradient(135deg, #2b5f5f, #4aa3a3); }
 
 .project__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
 .project__body h3 { font-size: 20px; margin-bottom: 8px; }

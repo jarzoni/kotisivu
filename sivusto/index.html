@@ -53,6 +53,7 @@
           </p>
           <div class="hero__actions">
             <a class="btn" href="#cv">Katso ansioluettelo</a>
+            <a class="btn btn--ghost" href="https://github.com/jarzoni" rel="noopener">GitHub</a>
             <a class="btn btn--ghost" href="#yhteys">Ota yhteyttä</a>
           </div>
         </div>
@@ -111,14 +112,14 @@
           <article class="skill-group">
             <h3>Ohjelmointi</h3>
             <ul class="chips">
-              <li>Python</li><li>Matalan tason ohjelmointi</li><li>HTML &amp; CSS</li><li>Testaus</li><li>Dokumentointi</li>
+              <li>C# ja .NET</li><li>Python</li><li>JavaScript ja Node.js</li><li>HTML &amp; CSS</li><li>Bash</li><li>Olio-ohjelmointi</li><li>Matalan tason ohjelmointi</li><li>Testaus</li><li>Git ja GitHub</li>
             </ul>
           </article>
           <article class="skill-group">
             <h3>IT-tuki ja järjestelmät</h3>
             <ul class="chips">
               <li>Windows-käyttöjärjestelmät</li><li>Käyttöjärjestelmien asennus</li><li>Tietokoneiden kasaus ja huolto</li>
-              <li>Tietoturvan ylläpito</li><li>Laitetestaus ja -huolto</li><li>DNS ja verkkotunnukset</li>
+              <li>Tietoturvan ylläpito</li><li>Laitetestaus ja -huolto</li><li>Linux (Ubuntu)</li><li>Azure</li><li>nginx</li><li>DNS ja Cloudflare</li>
             </ul>
           </article>
           <article class="skill-group">
@@ -143,35 +144,67 @@
         <header class="section__head">
           <p class="eyebrow">03</p>
           <h2>Projektit</h2>
-          <p class="section__intro">Valikoima töitä ja projekteja, joissa olen ollut mukana tekijänä.</p>
+          <p class="section__intro">Valikoima omia ja koulun projektejani. Kaikkien lähdekoodi löytyy <a href="https://github.com/jarzoni" rel="noopener">GitHubistani</a>.</p>
         </header>
         <div class="projects">
 
           <article class="project">
             <div class="project__thumb project__thumb--1" aria-hidden="true"><span>01</span></div>
             <div class="project__body">
-              <h3>Tämä portfoliosivusto</h3>
-              <p>Itse ylläpidetty sivusto omalla verkkotunnuksella. Palvelin pyörii omalla koneella, ja julkaisu tapahtuu Cloudflare Tunnelin kautta HTTPS-suojattuna. Sisältää DNS-hallinnan ja nimipalvelinten siirron.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>DNS</li><li>Cloudflare</li></ul>
-              <p class="project__links"><a href="https://annatöitä.fi">annatöitä.fi</a></p>
+              <h3>DiskreettiLab</h3>
+              <p>Suomenkielinen, interaktiivinen harjoittelusivusto AMK:n diskreetin matematiikan kurssille: tehtäviä, välitön palaute ja automaattiset testit tehtävämoottorille.</p>
+              <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>HTML &amp; CSS</li><li>Testaus</li></ul>
+              <p class="project__links"><a href="https://github.com/jarzoni/diskreetti-matematiikka" rel="noopener">GitHub</a></p>
             </div>
           </article>
 
           <article class="project">
             <div class="project__thumb project__thumb--2" aria-hidden="true"><span>02</span></div>
             <div class="project__body">
-              <h3>Python-kehitys, Kuori Oy</h3>
-              <p>Software Developer Trainee -jakso ohjelmistoyrityksessä: ohjelmointia Pythonilla, ohjelmiston testausta ja teknistä dokumentointia osana kehitystiimiä.</p>
-              <ul class="tags"><li>Python</li><li>Testaus</li><li>Dokumentointi</li></ul>
+              <h3>Lukkari</h3>
+              <p>Lukujärjestyksen näyttäjä, joka lukee koulun iCalendar-syötteen. Kaksi käyttöliittymää: konsolisovellus ja WPF-työpöytäsovellus.</p>
+              <ul class="tags"><li>C#</li><li>.NET</li><li>WPF</li><li>iCalendar</li></ul>
+              <p class="project__links"><a href="https://github.com/jarzoni/lukkari" rel="noopener">GitHub</a></p>
             </div>
           </article>
 
           <article class="project">
             <div class="project__thumb project__thumb--3" aria-hidden="true"><span>03</span></div>
             <div class="project__body">
-              <h3>OAMK Applab 2 -tiimiprojekti</h3>
-              <p>Toimin projektipäällikkönä neljän hengen tiimissä: vastasin tiimin johtamisesta, ideoinnista ja tiedonhausta sovellusprojektin alkuvaiheessa.</p>
-              <ul class="tags"><li>Projektinhallinta</li><li>Tiimityö</li><li>Ideointi</li></ul>
+              <h3>Resebotti</h3>
+              <p>Discord-botti, jolla palvelimen jäsenet antavat toisilleen kolme respektiä päivässä. Slash-komennot, palvelinkohtainen tallennus ja yksikkötestit.</p>
+              <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Discord API</li><li>Testaus</li></ul>
+              <p class="project__links"><a href="https://github.com/jarzoni/resebotti" rel="noopener">GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__thumb project__thumb--4" aria-hidden="true"><span>04</span></div>
+            <div class="project__body">
+              <h3>Qwen Desktop</h3>
+              <p>Paikallisesti ajettava tekoälykielimalli Windows-työpöytäsovelluksena: sovellus käynnistää ja sammuttaa mallipalvelimen ja näyttää keskustelun omassa ikkunassaan.</p>
+              <ul class="tags"><li>C#</li><li>WinForms</li><li>llama.cpp</li><li>PowerShell</li></ul>
+              <p class="project__links"><a href="https://github.com/jarzoni/qwen-local-desktop" rel="noopener">GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__thumb project__thumb--5" aria-hidden="true"><span>05</span></div>
+            <div class="project__body">
+              <h3>Tämä portfoliosivusto</h3>
+              <p>Oma sivusto omalla verkkotunnuksella: Azure-virtuaalikone (Ubuntu), nginx, Cloudflare Tunnel ilman avoimia portteja, hallinta Tailscale-VPN:n kautta ja tietoturvaotsakkeet.</p>
+              <ul class="tags"><li>HTML &amp; CSS</li><li>Linux</li><li>Azure</li><li>Cloudflare</li></ul>
+              <p class="project__links"><a href="https://annatöitä.fi" rel="noopener">annatöitä.fi</a><a href="https://github.com/jarzoni/kotisivu" rel="noopener">GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__thumb project__thumb--6" aria-hidden="true"><span>06</span></div>
+            <div class="project__body">
+              <h3>Koulutehtävät</h3>
+              <p>Opintojeni harjoitustyöt koottuna: yli 30 C#-perustehtävää, olio-ohjelmoinnin tehtävät ja laskutusohjelma, Bash-skriptit sekä tietokonejärjestelmien raportit.</p>
+              <ul class="tags"><li>C#</li><li>Olio-ohjelmointi</li><li>Bash</li><li>Tietokonejärjestelmät</li></ul>
+              <p class="project__links"><a href="https://github.com/jarzoni/koulutehtavat" rel="noopener">GitHub</a></p>
             </div>
           </article>
 
@@ -193,7 +226,7 @@
         <!-- Vain tulosteessa näkyvä otsake -->
         <div class="print-only print-head">
           <h1>Kari-Matti Pelto</h1>
-          <p>IT-tradenomiopiskelija · Oulu · kari-matti@annatöitä.fi · annatöitä.fi</p>
+          <p>IT-tradenomiopiskelija · Oulu · kari-matti@annatöitä.fi · annatöitä.fi · github.com/jarzoni</p>
         </div>
 
         <div class="cv">
@@ -295,7 +328,9 @@
               <ul class="plain">
                 <li>Windows-käyttöjärjestelmät vuodesta 1999: päivittäinen käyttö ja ylläpito</li>
                 <li>Tietokoneiden kasaus, asennus ja ylläpito</li>
-                <li>Python-ohjelmointi, testaus ja dokumentointi</li>
+                <li>Ohjelmointi: C#/.NET, Python, JavaScript, Bash</li>
+                <li>Linux-palvelimet, Azure, nginx ja Cloudflare</li>
+                <li>Testaus, dokumentointi, Git ja GitHub</li>
                 <li>Microsoft Word ja Excel – sujuva</li>
               </ul>
             </div>
@@ -332,6 +367,10 @@
           <li>
             <span class="contact__label">Sähköposti</span>
             <a href="mailto:kari-matti@xn--annatit-cxa3n.fi">kari-matti@annatöitä.fi</a>
+          </li>
+          <li>
+            <span class="contact__label">GitHub</span>
+            <a href="https://github.com/jarzoni" rel="noopener">github.com/jarzoni</a>
           </li>
           <li>
             <span class="contact__label">Sijainti</span>
