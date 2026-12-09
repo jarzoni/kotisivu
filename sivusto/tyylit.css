@@ -261,6 +261,30 @@ ul, ol { margin: 0; padding: 0; }
 .contact__list li > span.contact__note { font-weight: 400; color: var(--muted); }
 .contact__list a { font-weight: 600; text-decoration: none; word-break: break-word; }
 .contact__list a:hover { text-decoration: underline; }
+.contact__label--sub { margin-top: 10px; text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
+.contact__hint { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.email-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.email-row a { min-width: 0; }
+.copy-btn {
+  display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0;
+  background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px;
+  cursor: pointer; transition: color .15s, border-color .15s, background-color .15s;
+}
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.copy-btn svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy-btn__check { opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+.copy-btn__icon { transition: opacity .15s, transform .15s; }
+.copy-btn.is-copied { color: #1e8a4c; border-color: #1e8a4c; background: rgba(30, 138, 76, .1); }
+.copy-btn.is-copied .copy-btn__icon { opacity: 0; transform: scale(.6); }
+.copy-btn.is-copied .copy-btn__check { opacity: 1; transform: none; }
+.copy-status { font-size: 13px; font-weight: 600; color: #1e8a4c; }
+.copy-status.is-error { color: #c0392b; }
+@media (prefers-color-scheme: dark) {
+  .copy-btn.is-copied, .copy-status { color: #4cc98a; }
+  .copy-btn.is-copied { border-color: #4cc98a; background: rgba(76, 201, 138, .12); }
+  .copy-status.is-error { color: #ff7b6b; }
+}
+@media (prefers-reduced-motion: reduce) { .copy-btn, .copy-btn svg { transition: none; } }
 
 /* ---------- Alapalkki ---------- */
 .footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }

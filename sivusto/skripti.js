@@ -45,6 +45,45 @@
     btn.addEventListener('click', function () { closeMenu(); window.print(); });
   });
 
+  // Kopiointipainikkeet: kopioi osoitteen leikepöydälle ja näyttää kuittauksen
+  function copyText(text) {
+    // Ensisijaisesti Clipboard API; jos selain estää sen, kokeillaan vanhempaa tapaa.
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyLegacy(text); });
+    }
+    return copyLegacy(text);
+  }
+  function copyLegacy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var status = btn.parentNode.querySelector('.copy-status');
+    var timer;
+    function show(message, ok) {
+      clearTimeout(timer);
+      btn.classList.toggle('is-copied', ok);
+      if (status) { status.textContent = message; status.classList.toggle('is-error', !ok); }
+      timer = setTimeout(function () {
+        btn.classList.remove('is-copied');
+        if (status) status.textContent = '';
+      }, 2200);
+    }
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy')).then(
+        function () { show('Kopioitu!', true); },
+        function () { show('Kopiointi ei onnistunut – valitse osoite ja kopioi itse', false); }
+      );
+    });
+  });
+
   // Vuosiluku alapalkkiin
   var year = document.querySelector('.js-year');
   if (year) year.textContent = new Date().getFullYear();
