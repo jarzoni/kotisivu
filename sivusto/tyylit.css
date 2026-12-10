@@ -116,6 +116,8 @@ ul, ol { margin: 0; padding: 0; }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav a:hover, .nav a.is-active { color: var(--text); }
+.nav a.btn, .nav a.btn:hover { color: #fff; font-size: 14px; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav a.btn, .nav a.btn:hover { color: #0e1014; } }
 
 .menu-btn { display: none; }
 
@@ -162,6 +164,7 @@ ul, ol { margin: 0; padding: 0; }
 .section__head { margin-bottom: 40px; }
 .section__head h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; }
 .section__head--row { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.section__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .section__intro { color: var(--muted); max-width: 40em; margin: 12px 0 0; }
 .eyebrow { font: 600 13px/1 var(--font); color: var(--accent); letter-spacing: .12em; margin-bottom: 10px; }
 
@@ -286,6 +289,10 @@ ul, ol { margin: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .copy-btn, .copy-btn svg { transition: none; } }
 
+/* ---------- 404-sivu ---------- */
+.notfound { min-height: calc(100vh - 69px); display: grid; align-content: center; }
+.notfound h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 700; margin-bottom: 4px; }
+
 /* ---------- Alapalkki ---------- */
 .footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
 .footer__inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -323,6 +330,7 @@ ul, ol { margin: 0; padding: 0; }
   .nav.is-open { display: flex; }
   .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--line); }
   .nav .btn { margin-top: 16px; }
+  .nav a.btn { padding: 14px 20px; font-size: 16px; border-bottom: 1px solid var(--accent); }
 
   .skills { grid-template-columns: 1fr; }
   .hero__lead, .prose { font-size: 17px; }
@@ -347,6 +355,8 @@ ul, ol { margin: 0; padding: 0; }
   .print-head { margin-bottom: 18pt; padding-bottom: 10pt; border-bottom: 2px solid var(--accent); }
   .print-head h1 { font-size: 22pt; margin-bottom: 4pt; }
   .print-head p { margin: 0; color: var(--muted); font-size: 10pt; }
+  .print-head p + p { margin-top: 3pt; }
+  .print-head__links a { color: var(--accent); }
   .cv { grid-template-columns: 1.8fr 1fr; gap: 24pt; }
   .cv__main .cv__title:not(:first-child) { margin-top: 18pt; }
   .timeline { gap: 12pt; }

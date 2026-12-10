@@ -5,7 +5,9 @@ Henkilökohtainen portfolio- ja CV-sivusto: **https://annatöitä.fi**
 ## Sivusto
 - Pelkkää HTML:ää, CSS:ää ja vähän JavaScriptiä – ei kirjastoja eikä rakennusvaihetta
 - Responsiivinen (mobiilivalikko), tumma teema laitteen asetuksen mukaan
-- "Lataa CV" tulostaa sivusta siistin A4-ansioluettelon (oma tulostustyylitiedosto)
+- Ladattava PDF-ansioluettelo, joka tehdään julkaisun yhteydessä sivun omista tulostustyyleistä (Edge headless), joten PDF ja sivu pysyvät aina samoina
+- Jakokuva ja Open Graph -tiedot linkin esikatseluun (LinkedIn, WhatsApp ym.), schema.org-henkilötiedot hakukoneille, robots.txt ja sivukartta
+- Oma 404-sivu
 - Saavutettavuus: semanttinen HTML, näppäimistönavigointi ja "siirry sisältöön" -linkki
 
 ## Ylläpito ja tietoturva

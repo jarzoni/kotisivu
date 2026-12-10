@@ -40,7 +40,7 @@
     });
   }
 
-  // "Lataa CV" -> selaimen tulostus (valitse "Tallenna PDF-tiedostona")
+  // "Tulosta" -> selaimen tulostus (valmis PDF ladataan suoraan Lataa PDF -linkistä)
   document.querySelectorAll('.js-print').forEach(function (btn) {
     btn.addEventListener('click', function () { closeMenu(); window.print(); });
   });
