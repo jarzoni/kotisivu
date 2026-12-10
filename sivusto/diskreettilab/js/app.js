@@ -106,7 +106,7 @@ function renderTopicGrid() {
   target.innerHTML = topics.map((topic, index) => {
     const progress = accuracyFor(topic.id);
     return `
-      <article class="topic-card" role="button" tabindex="0" data-open-topic="${topic.id}" style="--card-accent:${topic.color};--card-soft:${topic.soft}">
+      <div class="topic-card" role="button" tabindex="0" data-open-topic="${topic.id}" style="--card-accent:${topic.color};--card-soft:${topic.soft}">
         <div class="topic-card-top">
           <span class="topic-icon">${icons[topic.id]}</span>
           <span class="topic-index">0${index + 1}</span>
@@ -115,7 +115,7 @@ function renderTopicGrid() {
         <p>${topic.description}</p>
         <div class="topic-meta"><span>●</span> ${topic.lessons} oppituntia · ${topic.duration}</div>
         <div class="topic-progress" style="--progress:${progress}" aria-label="Onnistumisprosentti ${progress}"><strong>${progress}%</strong></div>
-      </article>`;
+      </div>`;
   }).join('');
 }
 

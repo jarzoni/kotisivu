@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Näin rakensin sivustoni – Kari-Matti Pelto</title>
+  <meta name="description" content="Miten portfoliosivusto annatöitä.fi on rakennettu: Azure-virtuaalikone, nginx, Cloudflare Tunnel ilman avoimia portteja, tietoturvaotsakkeet ja automaattinen julkaisu.">
+  <link rel="canonical" href="https://xn--annatit-cxa3n.fi/nain-rakensin/">
+  <link rel="alternate" hreflang="fi" href="https://xn--annatit-cxa3n.fi/nain-rakensin/">
+  <link rel="alternate" hreflang="en" href="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
+  <meta property="og:title" content="Näin rakensin sivustoni">
+  <meta property="og:description" content="Azure, nginx ja Cloudflare Tunnel ilman avoimia portteja – portfoliosivuston rakenne ja tietoturva.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://xn--annatit-cxa3n.fi/nain-rakensin/">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:site_name" content="annatöitä.fi">
+  <meta property="og:image" content="https://xn--annatit-cxa3n.fi/og-kuva.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:author" content="Kari-Matti Pelto">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f5f8b">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Näin rakensin sivustoni",
+    "inLanguage": "fi",
+    "datePublished": "2026-12-10",
+    "author": { "@type": "Person", "name": "Kari-Matti Pelto", "url": "https://xn--annatit-cxa3n.fi/" },
+    "mainEntityOfPage": "https://xn--annatit-cxa3n.fi/nain-rakensin/",
+    "image": "https://xn--annatit-cxa3n.fi/og-kuva.jpg"
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EKP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../tyylit.css">
+</head>
+<body>
+  <a class="skip" href="#sisalto">Siirry sisältöön</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../">
+        <span class="brand__mark" aria-hidden="true">KP</span>
+        <span class="brand__name">Kari-Matti Pelto</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="valikko" aria-label="Avaa valikko">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="valikko" class="nav" aria-label="Päävalikko">
+        <a href="../#minusta">Minusta</a>
+        <a href="../#projektit">Projektit</a>
+        <a href="../#cv">CV</a>
+        <a href="../#yhteys">Yhteystiedot</a>
+        <a class="nav__lang" href="../en/how-i-built-this/" hreflang="en" lang="en">English</a>
+        <a class="btn btn--small" href="../Kari-Matti_Pelto_CV.pdf" download>Lataa CV (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sisalto" class="section">
+    <article class="wrap article">
+      <header class="article__head">
+        <p class="eyebrow">Projekti · joulukuu 2026</p>
+        <h1>Näin rakensin sivustoni</h1>
+        <p class="article__lead">
+          Halusin portfolion, joka on itsessään näyte osaamisesta. Siksi sivusto ei ole valmis kotisivupalvelu,
+          vaan oma Linux-palvelin pilvessä, oma verkkotunnus ja itse kirjoitettu HTML, CSS ja JavaScript.
+        </p>
+      </header>
+
+      <div class="prose article__body">
+        <h2>Kokonaisuus</h2>
+        <ol class="flow" aria-label="Pyynnön kulku kävijältä palvelimelle">
+          <li><strong>Kävijä</strong><span>selain, HTTPS</span></li>
+          <li><strong>Cloudflare</strong><span>DNS, varmenne, välimuisti</span></li>
+          <li><strong>Cloudflare Tunnel</strong><span>salattu yhteys palvelimelta ulospäin</span></li>
+          <li><strong>Azure-virtuaalikone</strong><span>Ubuntu 24.04</span></li>
+          <li><strong>nginx</strong><span>kuuntelee vain 127.0.0.1</span></li>
+        </ol>
+        <p>
+          Sivuston tiedostot ovat Azuren virtuaalikoneella, jossa pyörii Ubuntu Linux ja nginx-verkkopalvelin.
+          Kävijä ei kuitenkaan koskaan ota yhteyttä palvelimeen suoraan. Liikenne kulkee Cloudflaren kautta,
+          ja Cloudflare välittää sen palvelimelle <strong>Cloudflare Tunnelia</strong> pitkin.
+        </p>
+
+        <h2>Ei yhtään avointa porttia</h2>
+        <p>
+          Tavallisesti verkkopalvelimen portit 80 ja 443 ovat auki koko internetiin, ja siksi palvelin saa
+          jatkuvasti automaattisia murtoyrityksiä. Tunnelissa yhteys avataan päinvastaiseen suuntaan: palvelimella
+          ajettava <code>cloudflared</code>-ohjelma muodostaa salatun yhteyden <em>ulospäin</em> Cloudflareen.
+          Siksi palvelimen palomuuri voi estää kaiken saapuvan liikenteen, ja nginx kuuntelee vain
+          paikallista osoitetta <code>127.0.0.1</code>.
+        </p>
+        <p>
+          Myös ylläpito tapahtuu ilman avoimia portteja. SSH-yhteys toimii vain <strong>Tailscale</strong>-VPN:n
+          kautta ja pelkällä SSH-avaimella, salasanakirjautuminen on pois päältä. Käyttöjärjestelmä asentaa
+          tietoturvapäivitykset automaattisesti.
+        </p>
+
+        <h2>Tietoturvaotsakkeet</h2>
+        <p>
+          nginx lisää jokaiseen vastaukseen otsakkeet, jotka kertovat selaimelle, mitä sivu saa tehdä.
+          Tärkein on sisällön turvakäytäntö (<abbr title="Content Security Policy">CSP</abbr>): sivu saa ladata
+          tyylejä ja skriptejä vain omasta osoitteestaan, eikä HTML:n sisään kirjoitettuja skriptejä ajeta lainkaan.
+          Lisäksi käytössä ovat muun muassa HSTS (vain HTTPS), kehysesto ja <code>nosniff</code>.
+        </p>
+        <p>
+          Sivustolla on myös <a href="../diskreettilab/">DiskreettiLab</a>-harjoitussivusto, joka piirtää osan
+          ulkoasustaan tyyliattribuuteilla. Sille sallitaan sivun sisäiset tyylit, mutta vain sen omassa
+          kansiossa. Muu sivusto pitää tiukan käytännön. Tämä on tehty nginxin <code>map</code>-direktiivillä,
+          joka valitsee käytännön osoitteen perusteella.
+        </p>
+
+        <h2>Julkaisu yhdellä komennolla</h2>
+        <p>Sivusto päivitetään PowerShell-skriptillä, joka</p>
+        <ol>
+          <li>tekee ansioluettelon PDF-versiot sivun omista tulostustyyleistä Edge-selaimella ilman käyttöliittymää, joten PDF ja verkkosivu pysyvät aina samoina</li>
+          <li>lisää CSS-, JavaScript-, kuva- ja PDF-linkkeihin versiotunnisteen, jotta kävijä saa aina uusimman version</li>
+          <li>pakkaa tiedostot, siirtää ne palvelimelle ja ottaa ne käyttöön <code>rsync</code>illa.</li>
+        </ol>
+        <p>
+          Versiotunnisteen ansiosta selain voi säilyttää tyylit, skriptit ja kuvat välimuistissa vuoden, mutta
+          päivitys näkyy silti heti.
+        </p>
+
+        <h2>Ääkköset verkkotunnuksessa</h2>
+        <p>
+          Nimi <em>annatöitä.fi</em> on tarkoituksella hauska, mutta ä ja ö tuovat omat haasteensa. Verkossa
+          osoite kulkee muodossa <code>xn--annatit-cxa3n.fi</code> (Punycode). Siksi käytän sitä sivun teknisissä
+          osoitteissa, kuten hakukoneille ja linkkien esikatselulle tarkoitetuissa tiedoissa. Sähköpostiosoitteen
+          kohdalla kerron rinnalla myös ääkköset sisältävän muodon, jotta osoite toimii kaikissa ohjelmissa.
+        </p>
+
+        <h2>Tulokset</h2>
+        <p>Mittasin julkaistun sivuston Googlen Lighthouse-työkalulla ja securityheaders.comilla joulukuussa 2026:</p>
+        <div class="table-wrap">
+          <table class="results">
+            <thead><tr><th scope="col">Mittari</th><th scope="col">Tulos</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Suorituskyky (mobiili / tietokone)</th><td>99 / 100</td></tr>
+              <tr><th scope="row">Saavutettavuus</th><td>100</td></tr>
+              <tr><th scope="row">Parhaat käytännöt</th><td>100</td></tr>
+              <tr><th scope="row">Hakukoneoptimointi</th><td>100</td></tr>
+              <tr><th scope="row">Tietoturvaotsakkeet</th><td>A+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Mittauksissa löytyi muutama pieni korjattava asia: logolinkin ruudunlukijateksti, DiskreettiLabin
+          liian vaalea harmaa teksti ja välimuistiajat. Korjasin ne heti.
+        </p>
+
+        <h2>Mitä opin</h2>
+        <ul>
+          <li>Tietoturva on helpompi rakentaa alusta asti kuin lisätä jälkikäteen. Tiukka CSP pakotti kirjoittamaan skriptit ja tyylit omiin tiedostoihinsa.</li>
+          <li>Pienet yksityiskohdat, kuten ääkköset verkkotunnuksessa tai nginxin otsakkeiden periytyminen, vievät eniten aikaa.</li>
+          <li>Automaatio kannattaa: kun julkaisu on yksi komento, sivua on helppo parantaa pienin askelin.</li>
+        </ul>
+        <p>
+          Lähdekoodi ja palvelimen nginx-asetukset ovat
+          <a href="https://github.com/jarzoni/kotisivu" rel="noopener">GitHubissa</a>.
+        </p>
+
+        <p class="article__back"><a class="btn btn--ghost" href="../#projektit">← Takaisin projekteihin</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span class="js-year">2026</span> Kari-Matti Pelto</p>
+      <p><a href="../en/how-i-built-this/" hreflang="en" lang="en">In English</a> · <a href="../">Etusivulle</a></p>
+    </div>
+  </footer>
+
+  <script src="../skripti.js" defer></script>
+</body>
+</html>

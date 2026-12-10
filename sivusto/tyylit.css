@@ -296,6 +296,31 @@ ul, ol { margin: 0; padding: 0; }
 .notfound h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 700; margin-bottom: 4px; }
 .notfound__en { margin-top: 36px; font-size: 15px; }
 
+/* ---------- Artikkeli ("Näin rakensin sivustoni") ---------- */
+.article { max-width: 760px; }
+.article__head { margin-bottom: 36px; }
+.article__head h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 700; margin-bottom: 14px; }
+.article__lead { font-size: 20px; color: var(--muted); margin: 0; }
+.article__body h2 { font-size: clamp(22px, 2.6vw, 27px); font-weight: 700; margin: 44px 0 12px; }
+.article__body ol, .article__body ul { padding-left: 1.3em; }
+.article__body li { margin-bottom: 8px; }
+.article__body code { font: .88em/1.4 Consolas, "Cascadia Mono", ui-monospace, monospace; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.article__body abbr { text-decoration: underline dotted; cursor: help; }
+.article__back { margin-top: 44px; }
+.flow { list-style: none; padding: 0 !important; margin: 0 0 24px; display: grid; gap: 0; counter-reset: none; }
+.flow li { position: relative; margin: 0 0 26px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 16px; }
+.flow li:last-child { margin-bottom: 0; }
+.flow li::after { content: "↓"; position: absolute; left: 50%; bottom: -25px; transform: translateX(-50%); color: var(--accent); font-weight: 700; line-height: 24px; }
+.flow li:last-child::after { content: none; }
+.flow span { color: var(--muted); font-size: 15px; }
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
+.results { width: 100%; border-collapse: collapse; font-size: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.results th, .results td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.results thead th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.results tbody th { font-weight: 500; }
+.results td { font-weight: 700; color: var(--ok); white-space: nowrap; }
+.results tr:last-child th, .results tr:last-child td { border-bottom: 0; }
+
 /* ---------- Alapalkki ---------- */
 .footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
 .footer__inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }

@@ -1,7 +1,7 @@
 :root {
   --ink: #102a43;
   --ink-2: #334e68;
-  --muted: #627d98;
+  --muted: #4f6680;
   --paper: #f8faf7;
   --surface: #ffffff;
   --line: #d9e2ec;
@@ -567,3 +567,5 @@ footer p { color: var(--muted); font-size: 13px; }
 /* Portfoliosivuston paluupalkki (annatöitä.fi) */
 .portfolio-bar { margin: 0; padding: 8px 16px; font-size: 14px; text-align: center; color: #fff; background: #102a43; }
 .portfolio-bar a { color: #9fd3ff; font-weight: 600; }
+/* Koristeellinen järjestysnumero piirretään CSS:llä, ruudunlukija ohittaa sen */
+.step-number::before { content: attr(data-n); }

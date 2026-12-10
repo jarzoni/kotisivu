@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I built this site – Kari-Matti Pelto</title>
+  <meta name="description" content="How the portfolio site annatöitä.fi is built: an Azure virtual machine, nginx, Cloudflare Tunnel with no open ports, security headers and one-command deployment.">
+  <link rel="canonical" href="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
+  <link rel="alternate" hreflang="fi" href="https://xn--annatit-cxa3n.fi/nain-rakensin/">
+  <link rel="alternate" hreflang="en" href="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
+  <meta property="og:title" content="How I built this site">
+  <meta property="og:description" content="Azure, nginx and Cloudflare Tunnel with no open ports – the architecture and security of my portfolio site.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="annatöitä.fi">
+  <meta property="og:image" content="https://xn--annatit-cxa3n.fi/og-kuva-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:author" content="Kari-Matti Pelto">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f5f8b">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How I built this site",
+    "inLanguage": "en",
+    "datePublished": "2026-12-10",
+    "author": { "@type": "Person", "name": "Kari-Matti Pelto", "url": "https://xn--annatit-cxa3n.fi/en/" },
+    "mainEntityOfPage": "https://xn--annatit-cxa3n.fi/en/how-i-built-this/",
+    "image": "https://xn--annatit-cxa3n.fi/og-kuva-en.jpg"
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EKP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../tyylit.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="../">
+        <span class="brand__mark" aria-hidden="true">KP</span>
+        <span class="brand__name">Kari-Matti Pelto</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="valikko" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="valikko" class="nav" aria-label="Main menu">
+        <a href="../#about">About</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#cv">CV</a>
+        <a href="../#contact">Contact</a>
+        <a class="nav__lang" href="../../nain-rakensin/" hreflang="fi" lang="fi">Suomeksi</a>
+        <a class="btn btn--small" href="../../Kari-Matti_Pelto_CV_EN.pdf" download>Download CV (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="section">
+    <article class="wrap article">
+      <header class="article__head">
+        <p class="eyebrow">Project · December 2026</p>
+        <h1>How I built this site</h1>
+        <p class="article__lead">
+          I wanted a portfolio that is a work sample in itself. So instead of a ready-made website builder,
+          this site runs on my own Linux server in the cloud, on my own domain, with hand-written HTML, CSS and JavaScript.
+        </p>
+      </header>
+
+      <div class="prose article__body">
+        <h2>The big picture</h2>
+        <ol class="flow" aria-label="How a request travels from the visitor to the server">
+          <li><strong>Visitor</strong><span>browser, HTTPS</span></li>
+          <li><strong>Cloudflare</strong><span>DNS, certificate, caching</span></li>
+          <li><strong>Cloudflare Tunnel</strong><span>encrypted outbound connection</span></li>
+          <li><strong>Azure virtual machine</strong><span>Ubuntu 24.04</span></li>
+          <li><strong>nginx</strong><span>listens on 127.0.0.1 only</span></li>
+        </ol>
+        <p>
+          The files live on an Azure virtual machine running Ubuntu Linux and the nginx web server. Visitors never
+          connect to the server directly, though. Traffic goes through Cloudflare, which forwards it to the server
+          over a <strong>Cloudflare Tunnel</strong>.
+        </p>
+
+        <h2>Zero open ports</h2>
+        <p>
+          Normally a web server has ports 80 and 443 open to the whole internet, which means a constant stream of
+          automated attacks. A tunnel works the other way round: the <code>cloudflared</code> program on the server
+          opens an encrypted connection <em>outwards</em> to Cloudflare. That lets the server's firewall block all
+          incoming traffic, and nginx only listens on the local address <code>127.0.0.1</code>.
+        </p>
+        <p>
+          Administration needs no open ports either. SSH is only reachable through the <strong>Tailscale</strong> VPN,
+          with key-based login only – password login is disabled. Security updates are installed automatically.
+        </p>
+
+        <h2>Security headers</h2>
+        <p>
+          nginx adds headers to every response that tell the browser what the page is allowed to do. The most
+          important one is the <abbr title="Content Security Policy">CSP</abbr>: the page may only load styles and
+          scripts from its own origin, and scripts written inside the HTML are never executed. HSTS (HTTPS only),
+          frame blocking and <code>nosniff</code> are also in place, among others.
+        </p>
+        <p>
+          The site also hosts <a href="../../diskreettilab/" hreflang="fi">DiskreettiLab</a>, a practice site that draws
+          part of its layout with style attributes. Inline styles are allowed for it, but only inside its own folder;
+          the rest of the site keeps the strict policy. This is done with nginx's <code>map</code> directive, which picks
+          the policy based on the path.
+        </p>
+
+        <h2>One-command deployment</h2>
+        <p>The site is updated with a PowerShell script that</p>
+        <ol>
+          <li>generates the PDF versions of my CV from the page's own print styles using headless Edge, so the PDF and the web page always match</li>
+          <li>adds a version tag to CSS, JavaScript, image and PDF links, so visitors always get the latest version</li>
+          <li>packs the files, copies them to the server and deploys them with <code>rsync</code>.</li>
+        </ol>
+        <p>
+          Thanks to the version tags, browsers can cache styles, scripts and images for a year, and updates still show up immediately.
+        </p>
+
+        <h2>Non-ASCII letters in the domain</h2>
+        <p>
+          The name <em>annatöitä.fi</em> is meant to be fun – it means "give me work" in Finnish – but the letters
+          ä and ö come with their own challenges. On the wire, the domain is <code>xn--annatit-cxa3n.fi</code>
+          (Punycode). That's why I use that form in the page's technical addresses, such as the metadata for search
+          engines and link previews. For my email address, I show both forms so it works in every email program.
+        </p>
+
+        <h2>Results</h2>
+        <p>I measured the live site with Google Lighthouse and securityheaders.com in December 2026:</p>
+        <div class="table-wrap">
+          <table class="results">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Performance (mobile / desktop)</th><td>99 / 100</td></tr>
+              <tr><th scope="row">Accessibility</th><td>100</td></tr>
+              <tr><th scope="row">Best practices</th><td>100</td></tr>
+              <tr><th scope="row">SEO</th><td>100</td></tr>
+              <tr><th scope="row">Security headers</th><td>A+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The audits found a few small things to fix: the screen reader label of the logo link, text that was too light
+          grey in DiskreettiLab, and cache lifetimes. I fixed them right away.
+        </p>
+
+        <h2>What I learned</h2>
+        <ul>
+          <li>Security is easier to build in from the start than to add later. A strict CSP forced me to keep every script and style in its own file.</li>
+          <li>Small details – like non-ASCII letters in a domain or how nginx inherits headers – take the most time.</li>
+          <li>Automation pays off: when deploying is a single command, it's easy to improve the site in small steps.</li>
+        </ul>
+        <p>
+          The source code and the server's nginx configuration are
+          <a href="https://github.com/jarzoni/kotisivu" rel="noopener">on GitHub</a>.
+        </p>
+
+        <p class="article__back"><a class="btn btn--ghost" href="../#projects">← Back to projects</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span class="js-year">2026</span> Kari-Matti Pelto</p>
+      <p><a href="../../nain-rakensin/" hreflang="fi" lang="fi">Suomeksi</a> · <a href="../">Home</a></p>
+    </div>
+  </footer>
+
+  <script src="../../skripti.js" defer></script>
+</body>
+</html>

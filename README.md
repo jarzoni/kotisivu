@@ -20,3 +20,10 @@ Kävijä ──HTTPS──> Cloudflare ──Cloudflare Tunnel──> Azure VM (
 - **Hallinta vain Tailscale-VPN:n kautta** (SSH-avaimella, salasanakirjautuminen pois).
 - **nginx** ([`palvelin/nginx.conf`](palvelin/nginx.conf)): tietoturvaotsakkeet (CSP, HSTS, nosniff, kehysesto), ei hakemistolistausta, piilotiedostot estetty, vain GET/HEAD.
 - DNS ja HTTPS-varmenne Cloudflaressa, automaattiset tietoturvapäivitykset palvelimella.
+- Välimuisti: versioidut tiedostot (`?v=`) vuodeksi, HTML-sivut tarkistetaan aina.
+
+## Tulokset (joulukuu 2026)
+- securityheaders.com: **A+**
+- Lighthouse: suorituskyky 99–100, saavutettavuus 100, parhaat käytännöt 100, SEO 100
+
+Kirjoitus sivuston rakentamisesta: [Näin rakensin sivustoni](https://annatöitä.fi/nain-rakensin/) · [How I built this site](https://annatöitä.fi/en/how-i-built-this/)
