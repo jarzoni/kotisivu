@@ -17,6 +17,7 @@ Henkilökohtainen portfolio- ja CV-sivusto: **https://annatöitä.fi**
 Kävijä ──HTTPS──> Cloudflare ──Cloudflare Tunnel──> Azure VM (Ubuntu 24.04) ──> nginx (127.0.0.1)
 ```
 - **Ei avoimia portteja internetiin.** Sivu julkaistaan Cloudflare Tunnelin kautta, joten palvelimen palomuuri estää kaiken saapuvan liikenteen.
+- **Myös ylläpito ilman avoimia portteja:** hallintayhteys vain salatun yksityisverkon kautta, vahva tunnistautuminen.
 - **nginx** ([`palvelin/nginx.conf`](palvelin/nginx.conf)): tietoturvaotsakkeet (CSP, HSTS, nosniff, kehysesto), ei hakemistolistausta, piilotiedostot estetty, vain GET/HEAD.
 - DNS ja HTTPS-varmenne Cloudflaressa.
 - Välimuisti: versioidut tiedostot (`?v=`) vuodeksi, HTML-sivut tarkistetaan aina.

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How I built this site – Kari-Matti Pelto</title>
-  <meta name="description" content="How the portfolio site annatöitä.fi is built: an Azure virtual machine, nginx, Cloudflare Tunnel with no open ports, security headers and one-command deployment.">
+  <meta name="description" content="How the portfolio site annatöitä.fi is built: my own Linux server in the cloud, nginx, Cloudflare Tunnel with no open ports, security headers and one-command deployment.">
   <link rel="canonical" href="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
   <link rel="alternate" hreflang="fi" href="https://xn--annatit-cxa3n.fi/nain-rakensin/">
   <link rel="alternate" hreflang="en" href="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
   <meta property="og:title" content="How I built this site">
-  <meta property="og:description" content="Azure, nginx and Cloudflare Tunnel with no open ports – the architecture and security of my portfolio site.">
+  <meta property="og:description" content="Linux, nginx and Cloudflare Tunnel with no open ports – the architecture and security of my portfolio site.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
   <meta property="og:locale" content="en_GB">
@@ -77,11 +77,11 @@
           <li><strong>Visitor</strong><span>browser, HTTPS</span></li>
           <li><strong>Cloudflare</strong><span>DNS, certificate, caching</span></li>
           <li><strong>Cloudflare Tunnel</strong><span>encrypted outbound connection</span></li>
-          <li><strong>Azure virtual machine</strong><span>Ubuntu 24.04</span></li>
+          <li><strong>Cloud virtual machine</strong><span>Linux</span></li>
           <li><strong>nginx</strong><span>listens on 127.0.0.1 only</span></li>
         </ol>
         <p>
-          The files live on an Azure virtual machine running Ubuntu Linux and the nginx web server. Visitors never
+          The files live on a virtual machine in the cloud running Linux and the nginx web server. Visitors never
           connect to the server directly, though. Traffic goes through Cloudflare, which forwards it to the server
           over a <strong>Cloudflare Tunnel</strong>.
         </p>
@@ -92,6 +92,10 @@
           automated attacks. A tunnel works the other way round: the <code>cloudflared</code> program on the server
           opens an encrypted connection <em>outwards</em> to Cloudflare. That lets the server's firewall block all
           incoming traffic, and nginx only listens on the local address <code>127.0.0.1</code>.
+        </p>
+        <p>
+          Administration needs no open ports either. The server can only be reached through an encrypted private
+          network, and logging in is protected with strong authentication.
         </p>
 
         <h2>Security headers</h2>

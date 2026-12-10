@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Näin rakensin sivustoni – Kari-Matti Pelto</title>
-  <meta name="description" content="Miten portfoliosivusto annatöitä.fi on rakennettu: Azure-virtuaalikone, nginx, Cloudflare Tunnel ilman avoimia portteja, tietoturvaotsakkeet ja automaattinen julkaisu.">
+  <meta name="description" content="Miten portfoliosivusto annatöitä.fi on rakennettu: oma Linux-palvelin pilvessä, nginx, Cloudflare Tunnel ilman avoimia portteja, tietoturvaotsakkeet ja automaattinen julkaisu.">
   <link rel="canonical" href="https://xn--annatit-cxa3n.fi/nain-rakensin/">
   <link rel="alternate" hreflang="fi" href="https://xn--annatit-cxa3n.fi/nain-rakensin/">
   <link rel="alternate" hreflang="en" href="https://xn--annatit-cxa3n.fi/en/how-i-built-this/">
   <meta property="og:title" content="Näin rakensin sivustoni">
-  <meta property="og:description" content="Azure, nginx ja Cloudflare Tunnel ilman avoimia portteja – portfoliosivuston rakenne ja tietoturva.">
+  <meta property="og:description" content="Linux, nginx ja Cloudflare Tunnel ilman avoimia portteja – portfoliosivuston rakenne ja tietoturva.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://xn--annatit-cxa3n.fi/nain-rakensin/">
   <meta property="og:locale" content="fi_FI">
@@ -77,11 +77,11 @@
           <li><strong>Kävijä</strong><span>selain, HTTPS</span></li>
           <li><strong>Cloudflare</strong><span>DNS, varmenne, välimuisti</span></li>
           <li><strong>Cloudflare Tunnel</strong><span>salattu yhteys palvelimelta ulospäin</span></li>
-          <li><strong>Azure-virtuaalikone</strong><span>Ubuntu 24.04</span></li>
+          <li><strong>Virtuaalikone pilvessä</strong><span>Linux</span></li>
           <li><strong>nginx</strong><span>kuuntelee vain 127.0.0.1</span></li>
         </ol>
         <p>
-          Sivuston tiedostot ovat Azuren virtuaalikoneella, jossa pyörii Ubuntu Linux ja nginx-verkkopalvelin.
+          Sivuston tiedostot ovat pilvessä toimivalla virtuaalikoneella, jossa pyörii Linux ja nginx-verkkopalvelin.
           Kävijä ei kuitenkaan koskaan ota yhteyttä palvelimeen suoraan. Liikenne kulkee Cloudflaren kautta,
           ja Cloudflare välittää sen palvelimelle <strong>Cloudflare Tunnelia</strong> pitkin.
         </p>
@@ -93,6 +93,10 @@
           ajettava <code>cloudflared</code>-ohjelma muodostaa salatun yhteyden <em>ulospäin</em> Cloudflareen.
           Siksi palvelimen palomuuri voi estää kaiken saapuvan liikenteen, ja nginx kuuntelee vain
           paikallista osoitetta <code>127.0.0.1</code>.
+        </p>
+        <p>
+          Myös ylläpito hoituu ilman avoimia portteja. Palvelimeen pääsee käsiksi vain salatun yksityisverkon
+          kautta, ja kirjautuminen on suojattu vahvalla tunnistautumisella.
         </p>
 
         <h2>Tietoturvaotsakkeet</h2>
