@@ -116,6 +116,8 @@ ul, ol { margin: 0; padding: 0; }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav a:hover, .nav a.is-active { color: var(--text); }
+.nav a.nav__lang { padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.nav a.nav__lang:hover { border-color: var(--muted); }
 .nav a.btn, .nav a.btn:hover { color: #fff; font-size: 14px; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .nav a.btn, .nav a.btn:hover { color: #0e1014; } }
 
@@ -292,6 +294,7 @@ ul, ol { margin: 0; padding: 0; }
 /* ---------- 404-sivu ---------- */
 .notfound { min-height: calc(100vh - 69px); display: grid; align-content: center; }
 .notfound h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 700; margin-bottom: 4px; }
+.notfound__en { margin-top: 36px; font-size: 15px; }
 
 /* ---------- Alapalkki ---------- */
 .footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
@@ -330,6 +333,7 @@ ul, ol { margin: 0; padding: 0; }
   .nav.is-open { display: flex; }
   .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--line); }
   .nav .btn { margin-top: 16px; }
+  .nav a.nav__lang { padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 17px; }
   .nav a.btn { padding: 14px 20px; font-size: 16px; border-bottom: 1px solid var(--accent); }
 
   .skills { grid-template-columns: 1fr; }
@@ -346,7 +350,7 @@ ul, ol { margin: 0; padding: 0; }
     --accent: #1f5f8b; --accent-soft: #eef3f7;
   }
   body { font-size: 10.5pt; line-height: 1.45; background: #fff; }
-  .topbar, .hero, #minusta, #osaaminen, #projektit, #yhteys, .footer, .skip, .js-print, .section__head { display: none !important; }
+  .topbar, .hero, #minusta, #osaaminen, #projektit, #yhteys, #about, #skills, #projects, #contact, .footer, .skip, .js-print, .section__head { display: none !important; }
   .section, .section--alt { padding: 0; border: 0; background: #fff; }
   .wrap { width: 100%; }
   .print-only { display: block; }
@@ -356,7 +360,7 @@ ul, ol { margin: 0; padding: 0; }
   .print-head h1 { font-size: 22pt; margin-bottom: 4pt; }
   .print-head p { margin: 0; color: var(--muted); font-size: 10pt; }
   .print-head p + p { margin-top: 3pt; }
-  .print-head__links a { color: var(--accent); }
+  .print-head__links a { color: var(--accent); white-space: nowrap; }
   .cv { grid-template-columns: 1.8fr 1fr; gap: 24pt; }
   .cv__main .cv__title:not(:first-child) { margin-top: 18pt; }
   .timeline { gap: 12pt; }

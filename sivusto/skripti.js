@@ -4,16 +4,22 @@
   var nav = document.getElementById('valikko');
   var topbar = document.querySelector('.topbar');
 
+  // Tekstit sivun kielen mukaan (suomi / englanti)
+  var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var T = en
+    ? { open: 'Open menu', close: 'Close menu', copied: 'Copied!', failed: 'Copy failed – select the address and copy it yourself' }
+    : { open: 'Avaa valikko', close: 'Sulje valikko', copied: 'Kopioitu!', failed: 'Kopiointi ei onnistunut – valitse osoite ja kopioi itse' };
+
   // Mobiilivalikko
   function closeMenu() {
     nav.classList.remove('is-open');
     menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', 'Avaa valikko');
+    menuBtn.setAttribute('aria-label', T.open);
   }
   menuBtn.addEventListener('click', function () {
     var open = nav.classList.toggle('is-open');
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Sulje valikko' : 'Avaa valikko');
+    menuBtn.setAttribute('aria-label', open ? T.close : T.open);
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
@@ -78,8 +84,8 @@
     }
     btn.addEventListener('click', function () {
       copyText(btn.getAttribute('data-copy')).then(
-        function () { show('Kopioitu!', true); },
-        function () { show('Kopiointi ei onnistunut – valitse osoite ja kopioi itse', false); }
+        function () { show(T.copied, true); },
+        function () { show(T.failed, false); }
       );
     });
   });

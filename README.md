@@ -4,8 +4,10 @@ Henkilökohtainen portfolio- ja CV-sivusto: **https://annatöitä.fi**
 
 ## Sivusto
 - Pelkkää HTML:ää, CSS:ää ja vähän JavaScriptiä – ei kirjastoja eikä rakennusvaihetta
+- Suomen- ja englanninkielinen versio (`/en/`), kielivalitsin ja hreflang-tiedot hakukoneille
 - Responsiivinen (mobiilivalikko), tumma teema laitteen asetuksen mukaan
-- Ladattava PDF-ansioluettelo, joka tehdään julkaisun yhteydessä sivun omista tulostustyyleistä (Edge headless), joten PDF ja sivu pysyvät aina samoina
+- Ladattava PDF-ansioluettelo suomeksi ja englanniksi, tehdään julkaisun yhteydessä sivun omista tulostustyyleistä Edge headlessilla ([`tyokalut/tee-cv-pdf.ps1`](tyokalut/tee-cv-pdf.ps1)), joten PDF ja sivu pysyvät aina samoina
+- Jakokuvat luodaan Pythonilla ja Pillow'lla ([`tyokalut/tee-jakokuvat.py`](tyokalut/tee-jakokuvat.py))
 - Jakokuva ja Open Graph -tiedot linkin esikatseluun (LinkedIn, WhatsApp ym.), schema.org-henkilötiedot hakukoneille, robots.txt ja sivukartta
 - Oma 404-sivu
 - Saavutettavuus: semanttinen HTML, näppäimistönavigointi ja "siirry sisältöön" -linkki
