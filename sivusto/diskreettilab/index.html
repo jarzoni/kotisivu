@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interaktiivinen DiskreettiLab auttaa opiskelemaan yhtälöitä, lukujärjestelmiä, joukko-oppia, logiikkaa ja tilastonlukutaitoa." />
+    <meta name="theme-color" content="#102a43" />
+    <title>DiskreettiLab — opiskele, oivalla, harjoittele</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102a43'/%3E%3Cpath d='M15 18 32 8l17 10v20L32 48 15 38V18Zm0 10 17 10 17-10M32 38v16' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Siirry sisältöön</a>
+    <p class="portfolio-bar">Tämä on Kari-Matti Pelton portfolioprojekti. <a href="../">← Takaisin portfolioon</a> · <a href="https://github.com/jarzoni/diskreetti-matematiikka" rel="noopener">Lähdekoodi GitHubissa</a></p>
+
+    <header class="site-header">
+      <a class="brand" href="#opiskele" aria-label="DiskreettiLab, etusivu">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M9 10.5 20 4l11 6.5v13L20 30 9 23.5z"/><path d="m9 17 11 6.5L31 17M20 23.5V36"/></svg>
+        </span>
+        <span><strong>Diskreetti</strong>Lab</span>
+      </a>
+
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Avaa valikko" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Päänavigaatio">
+        <button class="nav-link active" data-view="opiskele" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Zm0 0A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          Opiskele
+        </button>
+        <button class="nav-link" data-view="harjoittele" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 2 2 4-4M5 4h14v16H5z"/></svg>
+          Harjoittele
+        </button>
+        <button class="nav-link" data-view="edistyminen" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+          Edistyminen
+        </button>
+      </nav>
+
+      <div class="header-streak" title="Peräkkäiset opiskelupäivät">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-3-2-6-5-9 0 3-2 4-3 5 0-4-2-7-2-7-1 4-4 6-4 11 0 4 3 7 7 7Z"/></svg>
+        <span><strong id="streak-count">0</strong> päivän putki</span>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section id="view-opiskele" class="app-view active" aria-labelledby="study-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> AMK · 1. vuoden kurssi</div>
+            <h1 id="study-title">Matematiikka muuttuu selkeäksi, <em>kun sen näkee.</em></h1>
+            <p>Opiskele yksi ajatus kerrallaan. Tutki interaktiivisia esimerkkejä ja varmista osaamisesi heti harjoituksilla.</p>
+            <div class="hero-actions">
+              <button class="button primary" type="button" data-scroll="topic-grid">Aloita opiskelu <span aria-hidden="true">→</span></button>
+              <button class="button secondary" type="button" data-view="harjoittele">Siirry harjoituksiin</button>
+            </div>
+            <div class="hero-proof">
+              <div><strong>5</strong><span>aihealuetta</span></div>
+              <div><strong id="hero-task-count">35+</strong><span>tarkistettavaa tehtävää</span></div>
+              <div><strong>∞</strong><span>uusia laskuja</span></div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Matematiikan aiheiden visuaalinen kartta">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="formula-card formula-a"><span>∪</span><small>joukot</small></div>
+            <div class="formula-card formula-b"><span>1010₂</span><small>lukujärjestelmät</small></div>
+            <div class="formula-card formula-c"><span>∀x</span><small>logiikka</small></div>
+            <div class="formula-card formula-d"><span>x̄</span><small>tilastot</small></div>
+            <div class="hero-center">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="36" />
+                <path d="M31 57 43 69 70 36" />
+              </svg>
+              <strong>Oivallus</strong>
+              <span>syntyy tekemällä</span>
+            </div>
+            <div class="dot dot-a"></div><div class="dot dot-b"></div><div class="dot dot-c"></div>
+          </div>
+        </div>
+
+        <section class="section topic-section" id="topic-grid">
+          <div class="section-heading">
+            <div>
+              <span class="kicker">OPPIMISPOLKU</span>
+              <h2>Valitse aihe ja etene omaan tahtiin</h2>
+            </div>
+            <p>Jokainen kokonaisuus sisältää tiiviin teorian, ratkaistut esimerkit ja kokeiltavan työkalun.</p>
+          </div>
+          <div class="topic-grid" id="study-topic-grid"></div>
+        </section>
+
+        <section class="section study-detail" id="study-detail" hidden aria-live="polite"></section>
+
+        <section class="section method-section">
+          <div class="method-intro">
+            <span class="kicker">NÄIN OPIT</span>
+            <h2>Kolme askelta kohti varmaa osaamista</h2>
+            <p>Älä vain lue ratkaisua. Ennusta, kokeile ja selitä omin sanoin — silloin ajatus jää mieleen.</p>
+          </div>
+          <ol class="method-steps">
+            <li><span class="step-number">01</span><div class="step-icon observe"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Ymmärrä</h3><p>Tunnista käsitteet ja katso, miksi menetelmä toimii.</p></li>
+            <li><span class="step-number">02</span><div class="step-icon try"><svg viewBox="0 0 24 24"><path d="m14 2-9 12h7l-2 8 9-12h-7l2-8Z"/></svg></div><h3>Kokeile</h3><p>Muuta arvoja ja tarkkaile, miten lopputulos reagoi.</p></li>
+            <li><span class="step-number">03</span><div class="step-icon master"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3ZM5 11v5l7 4 7-4v-5"/></svg></div><h3>Varmista</h3><p>Ratkaise tehtäviä ja käytä palautetta ajattelusi korjaamiseen.</p></li>
+          </ol>
+        </section>
+      </section>
+
+      <section id="view-harjoittele" class="app-view practice-view" aria-labelledby="practice-title">
+        <div class="page-hero compact">
+          <div>
+            <div class="eyebrow"><span></span> HARJOITTELE JA KEHITY</div>
+            <h1 id="practice-title">Tehtäviä, jotka <em>opettavat.</em></h1>
+            <p>Valitse aihe ja vaikeustaso. Saat jokaisesta vastauksesta heti perustellun palautteen.</p>
+          </div>
+          <div class="practice-score-card">
+            <span>Tämän session tulos</span>
+            <strong><span id="session-correct">0</span>/<span id="session-total">0</span></strong>
+            <div class="mini-progress"><span id="session-progress"></span></div>
+          </div>
+        </div>
+
+        <div class="practice-layout section">
+          <aside class="practice-sidebar" aria-label="Tehtävien rajaus">
+            <div class="filter-group">
+              <span class="filter-label">AIHEALUE</span>
+              <div id="practice-topic-filters" class="topic-filters"></div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">VAIKEUSTASO</span>
+              <div class="segmented" id="difficulty-filter">
+                <button class="active" data-difficulty="kaikki" type="button">Kaikki</button>
+                <button data-difficulty="perusteet" type="button">Perusteet</button>
+                <button data-difficulty="soveltava" type="button">Soveltava</button>
+              </div>
+            </div>
+            <button class="button primary full" id="new-session" type="button">Arvo uusi tehtäväsarja</button>
+            <div class="sidebar-tip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 15.5A7 7 0 1 1 15.5 15.5c-.8.6-1.5 1.2-1.5 2.5h-4c0-1.3-.7-1.9-1.5-2.5Z"/></svg>
+              <div><strong>Oppimisvinkki</strong><p>Kirjoita välivaiheet paperille ennen vastauksen tarkistamista.</p></div>
+            </div>
+          </aside>
+
+          <div class="practice-main">
+            <div class="practice-toolbar">
+              <div><span id="task-result-count">0</span> tehtävää valituilla rajauksilla</div>
+              <button class="text-button" id="reset-practice" type="button">Nollaa vastaukset</button>
+            </div>
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-edistyminen" class="app-view progress-view" aria-labelledby="progress-title">
+        <div class="page-hero compact">
+          <div>
+            <div class="eyebrow"><span></span> OMA OPPIMISESI</div>
+            <h1 id="progress-title">Näe, mitä jo <em>osaat.</em></h1>
+            <p>Edistyminen tallentuu automaattisesti tälle laitteelle. Keskity seuraavaksi aiheeseen, jossa on eniten kasvunvaraa.</p>
+          </div>
+          <button class="button secondary" id="clear-progress" type="button">Tyhjennä edistyminen</button>
+        </div>
+        <div class="section progress-content">
+          <div class="overview-grid">
+            <article class="overview-card primary-stat"><span>Oikeita vastauksia</span><strong id="total-correct">0</strong><small>kaikista yrityksistä</small></article>
+            <article class="overview-card"><span>Ratkaistuja tehtäviä</span><strong id="total-attempts">0</strong><small>tarkistuskertaa</small></article>
+            <article class="overview-card"><span>Onnistumisprosentti</span><strong id="accuracy-rate">—</strong><small>koko harjoittelun ajalta</small></article>
+            <article class="overview-card"><span>Opiskeltuja aiheita</span><strong id="topics-opened">0/5</strong><small>teoriaosiota avattu</small></article>
+          </div>
+          <div class="progress-panel">
+            <div class="panel-heading"><div><span class="kicker">AIHEKOHTAINEN OSAAMINEN</span><h2>Oma tilannekuvasi</h2></div><p>Palkki perustuu oikein ratkaistujen tehtävien osuuteen.</p></div>
+            <div id="topic-progress-list" class="topic-progress-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#opiskele"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 10.5 20 4l11 6.5v13L20 30 9 23.5z"/><path d="m9 17 11 6.5L31 17M20 23.5V36"/></svg></span><span><strong>Diskreetti</strong>Lab</span></a>
+      <p>Rakennettu uteliaisuutta, oivalluksia ja varmaa osaamista varten.</p>
+      <button class="text-button" data-view="opiskele" type="button">Takaisin alkuun ↑</button>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
